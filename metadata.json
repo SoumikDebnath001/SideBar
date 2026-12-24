@@ -1,0 +1,7 @@
+{
+  "uuid": "left-sidebar@local",
+  "name": "Left Sidebar",
+  "description": "Hover-reveal desktop cards: clock and alarms, tasks, dev quick launch, system meters and media controls.",
+  "shell-version": ["50"],
+  "session-modes": ["user", "unlock-dialog"]
+}

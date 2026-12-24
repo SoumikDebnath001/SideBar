@@ -1,0 +1,630 @@
+/* Left Sidebar — black glass cards with a neon violet outline. */
+
+/* ------------------------------------------------------------ containers */
+
+/* Transparent wrapper: keeps the pointer "inside" between edge and card. */
+.lsb-root-side {
+    padding: 0 14px;
+}
+
+.lsb-root-flat {
+    padding: 14px 0;
+}
+
+.lsb-card {
+    border: 1px solid rgba(168, 85, 247, 0.85);
+    border-radius: 20px;
+    padding: 14px 16px;
+    spacing: 10px;
+    color: #f4f2fa;
+}
+
+/* How see-through the cards are (Clock card > gear > Card background). */
+.lsb-bg-clear {
+    background-color: rgba(9, 5, 18, 0.12);
+}
+
+.lsb-bg-glass {
+    background-color: rgba(9, 5, 18, 0.5);
+}
+
+.lsb-bg-solid {
+    background-color: rgba(9, 5, 18, 0.93);
+}
+
+/* Edge markers: one faint strip per card slot. */
+.lsb-hint {
+    border-radius: 2px;
+}
+
+.lsb-hint.shown {
+    background-color: rgba(168, 85, 247, 0.4);
+}
+
+/* ---------------------------------------------------------------- shared */
+
+.lsb-header {
+    spacing: 10px;
+}
+
+.lsb-header-icon {
+    color: #a855f7;
+    icon-size: 18px;
+}
+
+.lsb-code-mark {
+    font-size: 14px;
+    font-weight: 900;
+    color: #a855f7;
+}
+
+.lsb-title {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.lsb-text {
+    font-size: 13px;
+}
+
+.lsb-muted {
+    font-size: 12px;
+    color: rgba(244, 242, 250, 0.55);
+}
+
+.lsb-count {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(244, 242, 250, 0.5);
+}
+
+.lsb-section {
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(244, 242, 250, 0.42);
+    padding-top: 4px;
+}
+
+.lsb-stack {
+    spacing: 9px;
+}
+
+.lsb-list {
+    spacing: 7px;
+}
+
+.lsb-row {
+    spacing: 8px;
+}
+
+/* Leaves room for the overlay scrollbar. */
+.lsb-scroll-body {
+    padding-right: 10px;
+}
+
+.lsb-inset {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 8px 10px;
+}
+
+.lsb-inset.selected {
+    border-color: rgba(168, 85, 247, 0.8);
+    background-color: rgba(168, 85, 247, 0.14);
+}
+
+.lsb-icon {
+    icon-size: 16px;
+}
+
+.lsb-dimmed {
+    color: rgba(244, 242, 250, 0.5);
+}
+
+.lsb-danger {
+    color: #ff6b81;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.lsb-btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    color: #f4f2fa;
+    background-color: rgba(255, 255, 255, 0.09);
+    transition-duration: 120ms;
+}
+
+.lsb-btn:hover,
+.lsb-btn:focus {
+    background-color: rgba(255, 255, 255, 0.17);
+}
+
+.lsb-btn-primary {
+    background-color: #a855f7;
+    color: #0b0b10;
+}
+
+.lsb-btn-primary:hover,
+.lsb-btn-primary:focus {
+    background-color: #bd7dfa;
+}
+
+.lsb-btn-danger {
+    background-color: #ff5d73;
+    color: #0b0b10;
+}
+
+.lsb-btn-danger:hover,
+.lsb-btn-danger:focus {
+    background-color: #ff7d8f;
+}
+
+.lsb-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    color: rgba(244, 242, 250, 0.8);
+    transition-duration: 120ms;
+}
+
+.lsb-icon-btn:hover,
+.lsb-icon-btn:focus {
+    background-color: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+}
+
+.lsb-icon-btn.lsb-plus {
+    color: #a855f7;
+}
+
+.lsb-icon-btn.lsb-accent,
+.lsb-icon-btn.active {
+    background-color: rgba(168, 85, 247, 0.26);
+    color: #d3b0fb;
+}
+
+.lsb-icon-btn.lsb-accent:hover,
+.lsb-icon-btn.active:hover {
+    background-color: rgba(168, 85, 247, 0.4);
+}
+
+.lsb-icon-btn.lsb-play {
+    width: 34px;
+    height: 34px;
+    border-radius: 18px;
+    border: 2px solid #a855f7;
+    color: #ffffff;
+}
+
+.lsb-icon-btn.lsb-play:hover,
+.lsb-icon-btn.lsb-play:focus {
+    background-color: rgba(168, 85, 247, 0.3);
+}
+
+.lsb-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: rgba(244, 242, 250, 0.72);
+    background-color: rgba(255, 255, 255, 0.07);
+    transition-duration: 120ms;
+}
+
+.lsb-chip:hover,
+.lsb-chip:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.lsb-chip.active {
+    background-color: rgba(168, 85, 247, 0.32);
+    color: #e1c8fd;
+}
+
+.lsb-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: #c08df9;
+    padding: 4px 6px;
+    border-radius: 8px;
+}
+
+.lsb-link:hover,
+.lsb-link:focus {
+    background-color: rgba(168, 85, 247, 0.18);
+}
+
+/* ---------------------------------------------------------------- entries */
+
+.lsb-entry {
+    font-size: 13px;
+    padding: 7px 11px;
+    border-radius: 10px;
+    color: #f4f2fa;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    caret-color: #c08df9;
+    selection-background-color: rgba(168, 85, 247, 0.55);
+    selected-color: #ffffff;
+}
+
+.lsb-entry:focus {
+    border-color: #a855f7;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.lsb-entry StLabel.hint-text {
+    color: rgba(244, 242, 250, 0.38);
+}
+
+.lsb-entry-error,
+.lsb-entry-error:focus {
+    border-color: #ff5d73;
+}
+
+/* ------------------------------------------------------------------ clock */
+
+.lsb-clock-time {
+    font-size: 34px;
+    font-weight: 800;
+    font-feature-settings: "tnum";
+}
+
+.lsb-clock-date {
+    font-size: 13px;
+    color: rgba(244, 242, 250, 0.8);
+}
+
+.lsb-timer-readout {
+    font-size: 26px;
+    font-weight: 300;
+    font-feature-settings: "tnum";
+}
+
+.lsb-timer-readout.running {
+    color: #c08df9;
+}
+
+.lsb-alarm-time {
+    font-size: 18px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+}
+
+.lsb-ring {
+    spacing: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: rgba(255, 93, 115, 0.16);
+    border: 1px solid rgba(255, 93, 115, 0.6);
+}
+
+.lsb-ring-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffb3bd;
+}
+
+/* ------------------------------------------------------------------ tasks */
+
+.lsb-todo-list {
+    spacing: 2px;
+}
+
+.lsb-todo {
+    spacing: 12px;
+    padding: 4px 4px;
+    border-radius: 8px;
+}
+
+.lsb-todo:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.lsb-todo-text {
+    font-size: 13px;
+}
+
+.lsb-check {
+    width: 13px;
+    height: 13px;
+    margin-top: 1px;
+    border-radius: 4px;
+    border: 2px solid rgba(244, 242, 250, 0.75);
+    color: transparent;
+    transition-duration: 120ms;
+}
+
+.lsb-check:hover,
+.lsb-check:focus {
+    border-color: #a855f7;
+    color: #c08df9;
+}
+
+.lsb-check.done {
+    border-color: #a855f7;
+    background-color: #a855f7;
+    color: #ffffff;
+}
+
+.lsb-check-icon {
+    icon-size: 11px;
+}
+
+/* -------------------------------------------------------------- dev tools */
+
+.lsb-tool-grid {
+    spacing: 8px;
+}
+
+.lsb-tool-row {
+    spacing: 10px;
+}
+
+.lsb-tile {
+    padding: 8px 2px 6px 2px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    transition-duration: 120ms;
+}
+
+.lsb-tile:hover,
+.lsb-tile:focus {
+    background-color: rgba(168, 85, 247, 0.22);
+}
+
+.lsb-tile.removing {
+    background-color: rgba(255, 93, 115, 0.1);
+}
+
+.lsb-tile.removing:hover,
+.lsb-tile.removing:focus {
+    background-color: rgba(255, 93, 115, 0.28);
+}
+
+.lsb-tile-box {
+    spacing: 5px;
+}
+
+.lsb-tile-icon {
+    icon-size: 30px;
+}
+
+.lsb-tile-name {
+    font-size: 11px;
+    color: #f4f2fa;
+}
+
+.lsb-avatar {
+    width: 30px;
+    height: 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0b0b10;
+    text-align: center;
+    padding-top: 6px;
+}
+
+.lsb-result {
+    padding: 6px 8px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.lsb-result:hover,
+.lsb-result:focus {
+    background-color: rgba(168, 85, 247, 0.24);
+}
+
+.lsb-result-icon {
+    icon-size: 22px;
+}
+
+/* ----------------------------------------------------------------- system */
+
+.lsb-meters {
+    spacing: 6px;
+}
+
+.lsb-meter {
+    spacing: 4px;
+}
+
+.lsb-meter-value {
+    font-size: 13px;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+}
+
+.lsb-meter-detail {
+    font-size: 11px;
+    color: rgba(244, 242, 250, 0.75);
+}
+
+/* ------------------------------------------------------------------ music */
+
+.lsb-art {
+    icon-size: 44px;
+    border-radius: 8px;
+}
+
+.lsb-art.placeholder {
+    icon-size: 20px;
+    padding: 12px;
+    color: rgba(244, 242, 250, 0.4);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.lsb-track {
+    border-radius: 8px;
+    padding: 2px 4px;
+}
+
+.lsb-track:hover,
+.lsb-track:focus {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.lsb-track-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lsb-source {
+    font-size: 10px;
+    font-weight: 800;
+    color: #c08df9;
+}
+
+.lsb-controls {
+    spacing: 12px;
+}
+
+.lsb-progress {
+    height: 4px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.13);
+}
+
+.lsb-progress-fill {
+    height: 4px;
+    border-radius: 2px;
+    background-color: #a855f7;
+}
+
+.lsb-time {
+    font-size: 10px;
+    font-feature-settings: "tnum";
+    color: rgba(244, 242, 250, 0.5);
+}
+
+/* ---------------------------------------------------------------- journal */
+
+/* The frame itself is drawn in code; these style what sits inside it. */
+.lsb-journal {
+    color: #ffffff;
+}
+
+.lsb-j-content {
+    padding: 8px 8px 0 8px;
+}
+
+.lsb-j-body {
+    padding: 22px 20px 70px 20px;
+    spacing: 12px;
+}
+
+.lsb-j-list {
+    spacing: 12px;
+    padding-right: 4px;
+}
+
+.lsb-j-entry {
+    border: 1px solid rgba(192, 132, 252, 0.6);
+    border-radius: 18px;
+    padding: 12px 14px 9px 16px;
+    spacing: 8px;
+    /* Solid, so the writing stays readable over any window or wallpaper. */
+    background-color: #120a1f;
+}
+
+.lsb-j-entry.editing {
+    border-color: #ff5fdc;
+}
+
+.lsb-j-text {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.lsb-j-actions {
+    spacing: 2px;
+}
+
+.lsb-j-dots {
+    font-size: 11px;
+    font-weight: 900;
+    color: #ffffff;
+    padding: 0 4px 4px 6px;
+    border-radius: 8px;
+}
+
+.lsb-j-dots:hover,
+.lsb-j-dots:focus {
+    color: #ff8fe6;
+}
+
+.lsb-icon-btn.lsb-j-delete:hover,
+.lsb-icon-btn.lsb-j-delete:focus {
+    color: #ff6b81;
+}
+
+.lsb-j-foot {
+    spacing: 12px;
+}
+
+.lsb-j-line {
+    height: 1px;
+    background-color: rgba(192, 132, 252, 0.75);
+}
+
+.lsb-j-date {
+    font-size: 12px;
+    color: #eeb0ff;
+    font-feature-settings: "tnum";
+}
+
+.lsb-j-input {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 2px 0;
+    font-size: 14px;
+}
+
+.lsb-j-input:focus {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.lsb-j-hint {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.lsb-j-empty {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lsb-j-status {
+    font-size: 12px;
+    color: #ff9aa8;
+}
+
+.lsb-j-plus {
+    width: 44px;
+    height: 44px;
+    border-radius: 24px;
+    border: 2px solid #ff6be0;
+    margin-bottom: 9px;
+    color: #ffd6f6;
+    background-color: rgba(9, 5, 18, 0.85);
+    box-shadow: 0 0 10px rgba(255, 79, 216, 0.45);
+    transition-duration: 140ms;
+}
+
+.lsb-j-plus:hover,
+.lsb-j-plus:focus {
+    background-color: rgba(255, 79, 216, 0.28);
+    color: #ffffff;
+}
+
+.lsb-j-plus-icon {
+    icon-size: 22px;
+}
